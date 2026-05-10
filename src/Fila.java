@@ -36,6 +36,27 @@ public class Fila {
         return aux;
     }
 
+    public Nodo removerPorId(int id) {
+        if (inicio == null) return null;
+
+        if (inicio.getId() == id) return dequeue();
+
+        Nodo ant = inicio;
+        while (ant.getProximo() != null) {
+            if (ant.getProximo().getId() == id) {
+                Nodo removido = ant.getProximo();
+                ant.setProximo(removido.getProximo());
+
+                if (removido == fim) fim = ant;
+
+                tamanho--;
+                return removido;
+            }
+            ant = ant.getProximo();
+        }
+        return null;
+    }
+
     public boolean vazia() {
         return inicio == null;
     }
@@ -44,11 +65,6 @@ public class Fila {
 
     public Nodo getFim() { return fim; }
 
-    public void setFim(Nodo fim) { this.fim = fim; }
-
     public int getTamanho() { return tamanho; }
 
-    public void diminuir() {
-        tamanho--;
-    }
 }

@@ -22,10 +22,11 @@ public class Main {
                 aeroporto.addDecolagem(tempo);
             }
 
-            aeroporto.gastarCombustivel();
 
             aeroporto.usarPista(1, tempo);
             aeroporto.usarPista(2, tempo);
+
+            aeroporto.gastarCombustivel();
 
             aeroporto.mostrar();
         }

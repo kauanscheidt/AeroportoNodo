@@ -56,6 +56,21 @@ public class Aeroporto {
         }
     }
 
+    private Nodo buscarMaiorEmergencia(Fila fila) {
+        Nodo aux = fila.getInicio();
+        Nodo maisUrgente = null;
+
+        while (aux != null) {
+            if (aux.getCombustivel() <= 0) {
+                if (maisUrgente == null || aux.getCombustivel() < maisUrgente.getCombustivel()) {
+                    maisUrgente = aux;
+                }
+            }
+            aux = aux.getProximo();
+        }
+        return maisUrgente;
+    }
+
     public void usarPista(int pista, int tempo) {
         Fila aterrissagem;
         Fila decolagem;
@@ -68,35 +83,13 @@ public class Aeroporto {
             decolagem = filaD2;
         }
 
-        Nodo emergencia = null;
-        Nodo aux = aterrissagem.getInicio();
-        while (aux != null) {
-            if (aux.getCombustivel() <= 0) {
-                emergencia = aux;
-                break;
-            }
-            aux = aux.getProximo();
-        }
+        Nodo emergencia = buscarMaiorEmergencia(aterrissagem);
 
         boolean pistaUsada = false;
 
         if (emergencia != null) {
-            if (aterrissagem.getInicio() == emergencia) {
-                aterrissagem.dequeue();
-            } else {
-                Nodo ant = aterrissagem.getInicio();
-                while (ant.getProximo() != null) {
-                    if (ant.getProximo() == emergencia) {
-                        ant.setProximo(emergencia.getProximo());
-                        if (emergencia == aterrissagem.getFim()) {
-                            aterrissagem.setFim(ant);
-                        }
-                        aterrissagem.diminuir();
-                        break;
-                    }
-                    ant = ant.getProximo();
-                }
-            }
+            aterrissagem.removerPorId(emergencia.getId());
+
             System.out.println("EMERGENCIA: aviao " + emergencia.getId() + " pousou na pista " + pista);
             pousos++;
             emergencias++;
